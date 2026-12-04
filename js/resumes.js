@@ -429,10 +429,9 @@ function afficherResumes() {
 carte.innerHTML = `
   <h3>${r.titre}</h3>
   <div class="resume-actions">
-    <a href="lecture-pdf.html?f=${encodeURIComponent(r.fichier)}&t=${encodeURIComponent(r.titre)}"
-       class="btn">
-      <i class="fas fa-book-open"></i> Consulter le PDF
-    </a>
+    <a href="${r.fichier}" target="_blank" rel="noopener noreferrer" class="btn">
+  <i class="fas fa-book-open"></i> Consulter le PDF
+</a>
   </div>
 `;
 
