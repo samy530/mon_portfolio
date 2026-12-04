@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture PDF - Mon Portfolio</title>
+
+  <link rel="stylesheet" href="../style/navbar.css">
+  <link rel="stylesheet" href="../style/footer.css">
+  <link rel="stylesheet" href="../style/lecture-pdf.css">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="icon" type="image/png"
+        href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <a href="../index.html" class="intro-icon">
+        <i class="fas fa-home"></i>
+      </a>
+      <h1>Mon Portfolio</h1>
+    </div>
+
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+
+    <nav>
+      <a href="../accueil.html">Accueil</a>
+      <a href="./parcours.html">Parcours</a>
+      <a href="./projets.html">Projets</a>
+      <a href="./certifications.html">Certifications</a>
+      <a href="./resumes.html" class="active">Mes Supports Académiques</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="lecteur-container">
+
+    <div class="lecteur-header">
+      <div class="lecteur-titre">
+        <a href="./resumes.html" class="btn-retour">
+          <i class="fas fa-arrow-left"></i>
+          Retour aux résumés
+        </a>
+
+        <h2 id="pdf-title">Chargement du document...</h2>
+      </div>
+
+      <a id="download-pdf" class="btn-telecharger" href="#" download>
+        <i class="fas fa-download"></i>
+        Télécharger
+      </a>
+    </div>
+
+    <div class="pdf-toolbar">
+
+      <div class="navigation-pages">
+        <button id="prev-page" title="Page précédente">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <span>
+          Page
+          <span id="page-num">0</span>
+          /
+          <span id="page-count">0</span>
+        </span>
+
+        <button id="next-page" title="Page suivante">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="zoom-controls">
+        <button id="zoom-out" title="Dézoomer">
+          <i class="fas fa-minus"></i>
+        </button>
+
+        <span id="zoom-value">100%</span>
+
+        <button id="zoom-in" title="Zoomer">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <div id="pdf-viewer" class="pdf-viewer">
+      <p id="pdf-loading">Chargement du PDF...</p>
+      <canvas id="pdf-canvas"></canvas>
+      <p id="pdf-error" class="pdf-error"></p>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="socials">
+      <a href="https://github.com/samy530" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/samy-m-876832296/"
+         target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+    </div>
+
+    <p>Samy Maguemoun ©  <span id="currentYear"></span> Tous droits réservés.</p>
+  </footer>
+
+  <script src="../js/lecture-pdf.js"></script>
+  <script src="../js/menu.js"></script>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
