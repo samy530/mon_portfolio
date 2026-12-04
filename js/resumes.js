@@ -425,16 +425,12 @@ function afficherResumes() {
   filtres.forEach(r => {
     const carte = document.createElement("div");
     carte.className = "resume-carte";
-    
-carte.innerHTML = `
-  <h3>${r.titre}</h3>
-  <div class="resume-actions">
-    <a href="${r.fichier}" target="_blank" rel="noopener noreferrer" class="btn">
-  <i class="fas fa-book-open"></i> Consulter le PDF
-</a>
-  </div>
-`;
-
+    carte.innerHTML = `
+      <h3>${r.titre}</h3>
+      <div class="resume-actions">
+        <a href="${r.fichier}" target="_blank" class="btn">Ouvrir PDF</a>
+      </div>
+    `;
     container.appendChild(carte);
   });
 }
